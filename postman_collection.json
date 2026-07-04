@@ -1,0 +1,180 @@
+{
+	"info": {
+		"name": "Go CRUD Assignment - Product API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Create Product",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/products",
+					"host": ["{{base_url}}"],
+					"path": ["products"]
+				},
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Mechanical Keyboard\",\n  \"description\": \"Wireless mechanical keyboard\",\n  \"price\": 120.50,\n  \"quantity\": 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				}
+			}
+		},
+		{
+			"name": "Get All Products",
+			"request": {
+				"method": "GET",
+				"url": {
+					"raw": "{{base_url}}/products",
+					"host": ["{{base_url}}"],
+					"path": ["products"]
+				}
+			}
+		},
+		{
+			"name": "Get All Products (with keyword)",
+			"request": {
+				"method": "GET",
+				"url": {
+					"raw": "{{base_url}}/products?keyword=keyboard",
+					"host": ["{{base_url}}"],
+					"path": ["products"],
+					"query": [
+						{
+							"key": "keyword",
+							"value": "keyboard"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "Get Product By ID",
+			"request": {
+				"method": "GET",
+				"url": {
+					"raw": "{{base_url}}/products/1",
+					"host": ["{{base_url}}"],
+					"path": ["products", "1"]
+				}
+			}
+		},
+		{
+			"name": "Update Product",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/products/1",
+					"host": ["{{base_url}}"],
+					"path": ["products", "1"]
+				},
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Updated Keyboard\",\n  \"description\": \"Updated product description\",\n  \"price\": 135.00,\n  \"quantity\": 15\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				}
+			}
+		},
+		{
+			"name": "Delete Product",
+			"request": {
+				"method": "DELETE",
+				"url": {
+					"raw": "{{base_url}}/products/1",
+					"host": ["{{base_url}}"],
+					"path": ["products", "1"]
+				}
+			}
+		},
+		{
+			"name": "Create Product - Validation: name required",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/products",
+					"host": ["{{base_url}}"],
+					"path": ["products"]
+				},
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"\",\n  \"price\": 100.00,\n  \"quantity\": 5\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				}
+			}
+		},
+		{
+			"name": "Create Product - Validation: price invalid",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/products",
+					"host": ["{{base_url}}"],
+					"path": ["products"]
+				},
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Test Product\",\n  \"price\": -10,\n  \"quantity\": 5\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				}
+			}
+		},
+		{
+			"name": "Get Product By ID - Not Found",
+			"request": {
+				"method": "GET",
+				"url": {
+					"raw": "{{base_url}}/products/9999",
+					"host": ["{{base_url}}"],
+					"path": ["products", "9999"]
+				}
+			}
+		}
+	]
+}
